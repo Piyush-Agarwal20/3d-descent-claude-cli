@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3D Infinite Scroll Well - Professional interactive 3D experience">
+    <title>3D Infinite Well Descent</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading" class="loading">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+        </div>
+        <div class="loading-text">Initializing 3D Environment...</div>
+        <div class="loading-progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <main id="container">
+        <canvas id="three-canvas"></canvas>
+        
+        <div class="ui-overlay">
+            <header class="header-info">
+                <h1>3D Well Descent</h1>
+                <p>Experience the depth of the unknown</p>
+            </header>
+
+            <div class="stats-panel" id="statsPanel">
+                <div class="stats-header">
+                    <h3>Descent Statistics</h3>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Distance</span>
+                        <span class="stat-value" id="distanceValue">0 meters</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Depth Level</span>
+                        <span class="stat-value" id="depthLevel">Surface</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Scroll Progress</span>
+                        <span class="stat-value" id="scrollProgress">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <button id="startStopBtn" class="control-btn primary" data-action="start">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Start Descent</span>
+                </button>
+                <button id="resetBtn" class="control-btn secondary">
+                    <span class="btn-icon">⟲</span>
+                    <span class="btn-text">Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator">
+            <div class="scroll-hint">
+                <div class="scroll-icon">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span class="scroll-text">Scroll to descend into the well</span>
+            </div>
+            <div class="scroll-arrow animate-bounce">↓</div>
+        </div>
+
+        <div class="depth-markers">
+            <div class="depth-marker" data-depth="50" data-milestone="Shallow Well">50m - Shallow Well</div>
+            <div class="depth-marker" data-depth="100" data-milestone="Deep Well">100m - Deep Well</div>
+            <div class="depth-marker" data-depth="300" data-milestone="Cave System">300m - Cave System</div>
+            <div class="depth-marker" data-depth="500" data-milestone="Underground Lake">500m - Underground Lake</div>
+            <div class="depth-marker" data-depth="1000" data-milestone="Abyss Entry">1km - The Abyss Begins</div>
+            <div class="depth-marker" data-depth="2000" data-milestone="Deep Cavern">2km - Deep Caverns</div>
+            <div class="depth-marker" data-depth="5000" data-milestone="Earth's Core Region">5km - Approaching Earth's Core</div>
+            <div class="depth-marker" data-depth="10000" data-milestone="Ultimate Depth">10km - Ultimate Depth</div>
+        </div>
+    </main>
+
+    <div class="scroll-content"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
